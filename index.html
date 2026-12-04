@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>산타 선물 공장</title>
+<meta name="description" content="멈춰 버린 크리스마스 코어를 12월 20일까지 되살려라. 로판AI 크리스마스 시뮬레이션.">
+<meta property="og:title" content="산타 선물 공장">
+<meta property="og:description" content="멈춰 버린 크리스마스 코어를 12월 20일까지 되살려라.">
+<meta property="og:image" content="https://so778863.github.io/santa-factory/img/site/hero.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#10291f;--bg2:#163527;--card:#1c3f2f;--red:#c9413a;--red2:#e05a4f;--gold:#f0cf86;--wood:#d9b988;--wood2:#b8915e;--snow:#f7f5ef;--ice:#dfe8ec;--text:#f4efe6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Gowun Dodum',sans-serif;overflow-x:hidden}
+  .jua{font-family:'Jua',sans-serif}
+  img{display:block}
+  /* falling snow */
+  .snow{position:fixed;inset:0;pointer-events:none;z-index:50}
+  .snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:fall linear infinite}
+  @keyframes fall{to{transform:translate(40px,105vh)}}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;height:860px;background:linear-gradient(180deg,rgba(16,41,31,0) 70%,var(--bg) 100%),url(img/site/hero.jpg) center bottom/cover;overflow:hidden}
+  /* sign */
+  .sign{position:absolute;left:50%;top:0;transform:translateX(-50%);width:360px;z-index:5;animation:swing 4s ease-in-out infinite;transform-origin:50% 0}
+  @keyframes swing{0%,100%{transform:translateX(-50%) rotate(-1.5deg)}50%{transform:translateX(-50%) rotate(1.5deg)}}
+  .rope{position:absolute;top:0;width:6px;height:54px;background:repeating-linear-gradient(45deg,#b38b55 0 4px,#8c6a3d 4px 8px)}
+  .board{position:absolute;top:50px;left:0;right:0;height:150px;border-radius:10px;background:
+      repeating-linear-gradient(0deg,var(--wood) 0 42px,var(--wood2) 42px 45px);border:7px solid #c9a56f;box-shadow:0 14px 0 rgba(0,0,0,.25)}
+  .board::before,.board::after{content:'';position:absolute;top:-16px;bottom:-16px;width:22px;background:#c9a56f;border-radius:4px}
+  .board::before{left:18px}.board::after{right:18px}
+  .cap{position:absolute;height:22px;background:var(--snow);border-radius:14px 14px 10px 10px}
+  .cap::after{content:'';position:absolute;left:10%;bottom:-8px;width:14px;height:12px;background:var(--snow);border-radius:0 0 8px 8px;box-shadow:40px 0 0 -2px var(--snow),90px 2px 0 -3px var(--snow)}
+  .board h1{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Jua';color:#fff;text-shadow:0 3px 0 #8f5c2a,0 0 1px #5a3a1a;line-height:1}
+  .board h1 small{font-size:18px;color:#7a1f1a;text-shadow:none;letter-spacing:4px;margin-bottom:8px}
+  .board h1 b{font-size:50px;font-weight:400}
+  .board h1 b span{color:var(--red)}
+  /* ---------- SECTIONS ---------- */
+  section{max-width:1080px;margin:0 auto;padding:80px 20px}
+  .ttl{text-align:center;margin-bottom:40px}
+  .ttl h2{font-family:'Jua';font-size:36px;color:var(--gold);font-weight:400}
+  .ttl p{margin-top:10px;color:#cfd8cf;font-size:15px;line-height:1.7}
+  /* countdown */
+  .count{display:flex;justify-content:center;gap:14px;align-items:center}
+  .count .box{width:92px;text-align:center}
+  .count .num{height:84px;border-radius:14px;background:var(--card);border:2px solid rgba(240,207,134,.35);display:flex;align-items:center;justify-content:center;font-family:'Jua';font-size:38px;color:var(--snow)}
+  .count .box.hot .num{background:var(--red);border-color:var(--red2)}
+  .count small{display:block;margin-top:8px;font-size:13px;color:#cfd8cf}
+  .count .colon{font-size:30px;color:var(--gold);margin-top:-24px}
+  /* cards */
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .card{background:var(--card);border-radius:18px;padding:30px 20px 26px;text-align:center;border:2px solid transparent;transition:.2s}
+  .card:hover{border-color:var(--gold);transform:translateY(-4px)}
+  .card .ic{font-size:42px}
+  .card h3{font-family:'Jua';font-weight:400;font-size:21px;margin:12px 0 8px;color:var(--snow)}
+  .card p{font-size:14px;line-height:1.7;color:#c9d3c9}
+  /* cast as ornaments */
+  .cast{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:start}
+  .hang{text-align:center;position:relative;padding-top:60px}
+  .hang::before{content:'';position:absolute;top:0;left:50%;width:2px;height:62px;background:var(--gold)}
+  .ball{width:180px;height:180px;margin:0 auto;border-radius:50%;background-size:cover;background-position:center 15%;border:6px solid var(--gold);box-shadow:0 10px 0 rgba(0,0,0,.25),inset 0 0 0 4px rgba(255,255,255,.25);position:relative}
+  .ball::before{content:'';position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:30px;height:16px;background:var(--gold);border-radius:4px 4px 2px 2px}
+  .hang:nth-child(2) .ball,.hang:nth-child(4) .ball{margin-top:30px}
+  .hang .who{margin-top:16px;font-family:'Jua';font-size:20px}
+  .hang .tag{display:inline-block;margin-top:6px;font-size:12px;padding:3px 10px;border-radius:10px;background:var(--red);color:#fff}
+  .hang q{display:block;margin-top:10px;font-size:13px;color:#c9d3c9;quotes:'“' '”'}
+  .mini{margin-top:50px;display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+  .mini div{text-align:center;width:88px}
+  .mini span{display:block;width:80px;height:80px;margin:0 auto;border-radius:50%;background-size:cover;background-position:center 15%;border:4px solid var(--red)}
+  .mini div:nth-child(even) span{border-color:#35925f}
+  .mini b{display:block;margin-top:6px;font-weight:400;font-size:13px}
+  /* standing frame */
+  .shelf-wrap{position:relative;padding-top:20px;text-align:center}
+  .stand{position:relative;display:inline-block;transform:perspective(900px) rotateX(4deg)}
+  .stand .leg{position:absolute;left:50%;bottom:-36px;width:70px;height:120px;transform:translateX(-50%) skewX(-8deg);background:#5a3a22;border-radius:4px;z-index:-1}
+  .frame{padding:22px;background:linear-gradient(145deg,#e9c97c,#b8893f 45%,#f3d991 60%,#9c7230);border-radius:10px;box-shadow:0 24px 30px rgba(0,0,0,.45),inset 0 0 0 3px rgba(255,255,255,.35)}
+  .frame .mat{background:var(--snow);padding:16px 16px 44px;position:relative}
+  .frame img{width:420px;height:420px;object-fit:cover}
+  .frame .mat p{position:absolute;left:0;right:0;bottom:12px;font-family:'Jua';color:#7a1f1a;font-size:17px}
+  .bow{position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-size:44px;z-index:2}
+  .plate{display:inline-block;margin-top:16px;background:linear-gradient(180deg,#e7c77a,#b48a42);color:#3b2610;padding:6px 18px;border-radius:4px;font-size:13px;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+  .mantel{margin:34px auto 0;max-width:640px;height:26px;background:linear-gradient(180deg,#7a4b2a,#5a3520);border-radius:6px;position:relative;box-shadow:0 10px 18px rgba(0,0,0,.35)}
+  .mantel::before{content:'';position:absolute;left:-10px;right:-10px;top:-10px;height:14px;background:var(--snow);border-radius:10px}
+  .garl{position:absolute;left:0;right:0;top:12px;height:22px;background:radial-gradient(circle,#c9413a 5px,transparent 6px) 0 6px/56px 22px,radial-gradient(circle,#f0cf86 5px,transparent 6px) 28px 6px/56px 22px,repeating-linear-gradient(90deg,#2c7a4f 0 10px,#236b45 10px 20px) 0 0/100% 12px no-repeat}  /* ---------- GATE & LOADING ---------- */
+  body.locked{overflow:hidden}
+  .gate,.load{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .8s}
+  .gate{background:radial-gradient(ellipse at 50% 40%,#1f4a36 0,#0b1f17 70%)}
+  .gate .bell{font-size:64px;animation:ring 2.4s ease-in-out infinite;transform-origin:50% 0}
+  @keyframes ring{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(14deg)}20%{transform:rotate(-12deg)}30%{transform:rotate(8deg)}40%{transform:rotate(-5deg)}}
+  .gate h2{font-family:'Jua';font-weight:400;font-size:44px;margin-top:14px;color:var(--snow)}
+  .gate h2 span{color:var(--red2)}
+  .gate p{margin-top:14px;color:#cfd8cf;line-height:1.8}
+  .gate .notice{margin-top:26px;font-size:13px;color:var(--gold);border:1px dashed rgba(240,207,134,.5);padding:8px 16px;border-radius:10px}
+  .start{margin-top:34px;position:relative;font-family:'Jua';font-size:26px;color:#fff;background:var(--red);border:0;border-radius:16px;padding:20px 46px 20px 46px;cursor:pointer;box-shadow:0 8px 0 #8e2420,0 0 30px rgba(224,90,79,.5);transition:.15s}
+  .start::before,.start::after{content:'';position:absolute;background:var(--gold)}
+  .start::before{left:50%;top:0;bottom:0;width:14px;transform:translateX(-50%);opacity:.9}
+  .start::after{top:50%;left:0;right:0;height:14px;transform:translateY(-50%);opacity:.9}
+  .start span{position:relative;z-index:1;background:var(--red);padding:2px 12px;border-radius:8px}
+  .start:hover{transform:translateY(3px);box-shadow:0 5px 0 #8e2420,0 0 40px rgba(224,90,79,.7)}
+  .start .knot{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:36px;z-index:2}
+  .load{background:#0b1f17;opacity:0;pointer-events:none}
+  .load.on{opacity:1;pointer-events:auto}
+  .core-big{width:150px;height:150px;border-radius:50%;border:8px solid var(--gold);background:radial-gradient(circle,#4c5753 0,#232c29 70%);position:relative;box-shadow:0 0 0 8px #6e2b24;transition:background .4s,box-shadow .4s}
+  .core-big .gear{position:absolute;inset:-36px;border:6px dashed rgba(240,207,134,.5);border-radius:50%;animation:spin 6s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .core-big.lit{background:radial-gradient(circle,#fff6d0 0,#ffd36b 40%,#e9a03a 75%);box-shadow:0 0 0 8px #6e2b24,0 0 80px 30px rgba(255,210,110,.7)}
+  .load .msg{margin-top:56px;font-family:'Jua';font-size:20px;min-height:28px;color:var(--snow)}
+  .bar{margin-top:18px;width:min(420px,80vw);height:22px;border-radius:12px;background:#1c3f2f;border:2px solid rgba(240,207,134,.4);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,#c9413a 0 14px,#f7f5ef 14px 28px);transition:width .25s}
+  .pct{margin-top:10px;font-size:14px;color:var(--gold)}
+  .hide{opacity:0;pointer-events:none}  .mute{position:fixed;left:16px;bottom:16px;z-index:90;width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:var(--card);font-size:22px;cursor:pointer;display:none}
+  .mute.show{display:block}
+  /* ---------- STREET MAP ---------- */
+  .streetwrap{display:flex;align-items:flex-end;justify-content:safe center;gap:12px;margin-top:30px;overflow-x:auto;padding:30px 0 0}
+  .street{position:relative;display:flex;align-items:flex-end;gap:6px;padding:0 14px 46px;flex:none}
+  .street::after{content:'';position:absolute;left:0;right:0;bottom:8px;height:42px;border-radius:14px 14px 20px 20px;background:linear-gradient(#ffffff,#dfe9ec);box-shadow:0 12px 20px rgba(0,0,0,.45),inset 0 -6px 0 #c5d4d8}
+  .street.city::after{background:linear-gradient(#b9bcc2,#8d9097);box-shadow:0 12px 20px rgba(0,0,0,.45),inset 0 -6px 0 #74777e}
+  .bd{position:relative;z-index:1;cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:transform .3s}
+  .bd svg{display:block;transition:filter .3s}
+  .bd:hover{transform:translateY(-6px)}
+  .bd.sel{transform:translateY(-10px)}
+  .bd.sel svg{filter:drop-shadow(0 0 16px rgba(240,207,134,.85))}
+  .bd .sg{position:absolute;bottom:-36px;white-space:nowrap;font-family:'Jua';font-size:14px;color:#fff;padding:3px 12px;border-radius:8px;box-shadow:0 3px 0 rgba(0,0,0,.25);z-index:3}
+  .bd.sel .sg{outline:2px solid var(--gold);outline-offset:1px}
+  .door-gap{align-self:center;white-space:nowrap;flex:none;text-align:center;color:var(--gold);font-size:12px;line-height:1.5;padding-bottom:40px;opacity:.9}
+  .door-gap b{display:block;font-size:26px;letter-spacing:4px}  .panel{margin-top:40px;background:var(--card);border:2px solid rgba(240,207,134,.4);border-radius:20px;padding:24px;min-height:150px}
+  .panel h3{font-family:'Jua';font-weight:400;font-size:24px;color:var(--gold)}
+  .panel .desc{margin-top:6px;font-size:14px;color:#c9d3c9}
+  .res{margin-top:18px;display:flex;gap:18px;flex-wrap:wrap}
+  .res .p{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.05);border-radius:14px;padding:10px 16px 10px 10px;min-width:250px}
+  .res .p span{width:64px;height:64px;border-radius:50%;background-size:cover;background-position:center 15%;border:3px solid var(--gold);flex:none}
+  .res .p b{font-family:'Jua';font-weight:400;font-size:18px;display:block}
+  .res .p small{font-size:12px;color:var(--red2)}
+  .res .p em{display:block;font-style:normal;font-size:13px;color:#c9d3c9;margin-top:2px}  footer{margin-top:40px;background:var(--snow);color:#1d3b2c;text-align:center;padding:30px;font-family:'Jua';position:relative}
+  footer::before{content:'';position:absolute;left:0;right:0;top:-24px;height:24px;background:radial-gradient(ellipse 22px 24px at 50% 100%,var(--snow) 98%,transparent) 0 0/44px 24px repeat-x}
+  @media (max-width:760px){
+    .hero{height:520px}
+    .sign{width:280px}
+    .board{height:120px}
+    .board h1 b{font-size:38px}
+    .board h1 small{font-size:14px}
+    section{padding:60px 16px}
+    .ttl h2{font-size:28px}
+    .count{flex-wrap:wrap}
+    .count .colon{display:none}
+    .cards,.cast{grid-template-columns:repeat(2,1fr)}
+    .ball{width:130px;height:130px}
+    .hang:nth-child(2) .ball,.hang:nth-child(4) .ball{margin-top:0}
+    .frame{padding:14px}
+    .frame img{width:min(260px,64vw);height:min(260px,64vw)}
+    .streetwrap{justify-content:flex-start}
+    .res .p{min-width:0;width:100%}
+    .gate h2{font-size:32px}
+  }
+</style></head>
+<body class="locked">
+<div class="gate" id="gate">
+  <div class="bell">🔔</div>
+  <h2>북극 선물 공장 <span>가동 중지</span></h2>
+  <p>크리스마스 코어가 멈췄습니다.<br>12월 20일까지, 당신의 손이 필요해요.</p>
+  <button class="start" id="startBtn"><span class="knot">🎀</span><span>선물 공장 고치기</span></button>
+  <div class="notice">✦ 세 마을 수리 요원 전용 출입구</div>
+</div>
+<button class="mute" id="mute" title="음악 켜기/끄기">🔔</button>
+<audio id="bgmLoad" src="music/loading.mp3" preload="auto"></audio>
+<audio id="bgmMain" src="music/main.mp3" preload="auto" loop></audio>
+<div class="load" id="load">
+  <div class="core-big" id="core"><div class="gear"></div></div>
+  <div class="msg" id="msg">코어 덮개 여는 중…</div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="pct" id="pct">0%</div>
+</div>
+<div class="snow" id="snow"></div>
+
+<header class="hero">
+  <div class="sign">
+    <div class="rope" style="left:70px"></div><div class="rope" style="right:70px"></div>
+    <div class="board">
+      <div class="cap" style="left:24px;top:-12px;width:120px"></div>
+      <div class="cap" style="right:30px;top:-12px;width:90px"></div>
+      <div class="cap" style="left:10px;bottom:-14px;width:140px;top:auto"></div>
+      <div class="cap" style="right:20px;bottom:-14px;width:100px;top:auto"></div>
+      <h1><small>NORTH POLE</small><b>산타 <span>선물</span> 공장</b></h1>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="ttl"><h2>크리스마스 코어가 멈췄다</h2><p>12월 4일 새벽, 북극의 모든 종이 멈췄다.<br>12월 20일까지 코어를 되살리지 못하면, 올해 선물은 모두에게 닿지 못한다.</p></div>
+  <div class="count">
+    <div class="box hot"><div class="num">16</div><small>남은 날</small></div><span class="colon">·</span>
+    <div class="box"><div class="num">0%</div><small>복구율</small></div><span class="colon">·</span>
+    <div class="box"><div class="num">0/5</div><small>핵심 부품</small></div><span class="colon">·</span>
+    <div class="box"><div class="num">3</div><small>마을</small></div>
+  </div>
+</section>
+
+<section>
+  <div class="ttl"><h2>이렇게 플레이해요</h2></div>
+  <div class="cards">
+    <div class="card"><div class="ic">⚙️</div><h3>부품 제작</h3><p>설계도를 찾고 세 마을의 재료와 기술을 모아 핵심 부품을 만들어요.</p></div>
+    <div class="card"><div class="ic">🎁</div><h3>비밀 매장</h3><p>인간계 골목의 선물 가게를 꾸려 그 매출로 재료를 사들여요.</p></div>
+    <div class="card"><div class="ic">❄️</div><h3>설원 탐험</h3><p>서리 동굴, 잠든 숲, 오로라 고원에서 희귀 재료를 찾아요.</p></div>
+    <div class="card"><div class="ic">🔔</div><h3>12월 20일</h3><p>마감일의 복구율이 올해 크리스마스가 닿을 곳을 정해요.</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <div class="ttl"><h2>북극 지도</h2><p>건물을 눌러 보세요. 누가 어디서 지내는지 알려 드려요.</p></div>
+  <div class="streetwrap">
+    <div class="street north">
+      <div class="bd" data-k="red"><svg viewBox="0 0 190 210" width="106" height="118"><rect x='130' y='55' width='44' height='155' fill='#eed9b6'/><path d='M122 60 L152 6 L182 60Z' fill='#c23b32'/><path d='M122 60 L152 6 L182 60' stroke="#fff" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx='152' cy='90' r='12' fill='#fff7e6' stroke='#8a5a3a' stroke-width='3'/><path d='M152 90 V82 M152 90 H158' stroke='#8a5a3a' stroke-width='2'/><rect x='142' y='128' width='20' height='28' rx='10' fill='#ffd47a'/><rect x='15' y='105' width='125' height='105' fill='#f3e4c8'/><path d='M5 110 L77 45 L150 110Z' fill='#c23b32'/><path d='M5 110 L77 45 L150 110' stroke="#fff" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x='30' y='128' width='26' height='26' fill='#ffd47a'/><rect x='98' y='128' width='26' height='26' fill='#ffd47a'/><path d='M62 210 V182 a15 15 0 0 1 30 0 V210Z' fill='#8a3a2a'/></svg><span class="sg" style="background:#c23b32">붉은모자 마을</span></div>
+      <div class="bd" data-k="deer"><svg viewBox="0 0 200 180" width="112" height="101"><rect x='15' y='80' width='170' height='100' fill='#8a5a3a'/><path d='M5 85 L35 40 L100 18 L165 40 L195 85Z' fill='#5b3a24'/><path d='M5 85 L35 40 L100 18 L165 40 L195 85' stroke="#fff" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x='88' y='48' width='24' height='22' fill='#ffd47a'/><rect x='68' y='112' width='64' height='68' fill='#6b4228'/><path d='M68 112 L132 180 M132 112 L68 180' stroke='#e9d3b0' stroke-width='5'/><rect x='28' y='105' width='26' height='24' fill='#ffd47a'/><rect x='146' y='105' width='26' height='24' fill='#ffd47a'/><path d='M100 18 C92 8 86 6 82 0 M88 8 L80 9 M100 18 C108 8 114 6 118 0 M112 8 L120 9' stroke='#e9d3b0' stroke-width='4' fill='none' stroke-linecap='round'/></svg><span class="sg" style="background:#8a6b4a">순록 마을</span></div>
+      <div class="bd" data-k="factory"><svg viewBox="0 0 230 255" width="129" height="143"><rect x='45' y='22' width='26' height='90' fill='#7d2f2a'/><rect x='40' y='15' width='36' height='11' rx='5' fill='#fff'/><rect x='160' y='42' width='24' height='70' fill='#7d2f2a'/><rect x='155' y='35' width='34' height='11' rx='5' fill='#fff'/><rect x='15' y='98' width='200' height='157' fill='#a8423a'/><path d='M15 140 H215 M15 180 H215 M15 220 H215' stroke='#93372f' stroke-width='3'/><path d='M8 100 L115 62 L222 100Z' fill='#7d2f2a'/><path d='M8 100 L115 62 L222 100' stroke="#fff" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx='115' cy='155' r='40' fill='#14232a' stroke='#e6c98a' stroke-width='7'/><circle cx='115' cy='155' r='20' fill='none' stroke='#33454e' stroke-width='5' stroke-dasharray='6 5'/><rect x='28' y='118' width='28' height='30' fill='#ffd47a'/><rect x='174' y='118' width='28' height='30' fill='#ffd47a'/><path d='M95 255 V226 a20 20 0 0 1 40 0 V255Z' fill='#4a2a1c'/><rect x='40' y='232' width='22' height='23' fill='#2c7a4f'/><rect x='49' y='232' width='4' height='23' fill='#e6c98a'/><rect x='165' y='238' width='26' height='17' fill='#e6c98a'/><rect x='176' y='238' width='4' height='17' fill='#c23b32'/></svg><span class="sg" style="background:#b8574b">선물 공장</span></div>
+      <div class="bd" data-k="green"><svg viewBox="0 0 190 190" width="106" height="106"><rect x='135' y='30' width='20' height='50' fill='#6a6a6a'/><circle cx='145' cy='22' r='4' fill='#ff9a4a'/><circle cx='138' cy='12' r='3' fill='#ffb36b'/><rect x='20' y='88' width='150' height='102' fill='#e3cfa8'/><path d='M8 93 L95 32 L182 93Z' fill='#2c7a4f'/><path d='M8 93 L95 32 L182 93' stroke="#fff" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d='M28 190 V156 a22 22 0 0 1 44 0 V190Z' fill='#3a2a22'/><path d='M36 190 V162 a14 14 0 0 1 28 0 V190Z' fill='#ff8a3d'/><rect x='92' y='122' width='70' height='16' fill='#2c7a4f'/><rect x='104' y='122' width='10' height='16' fill='#fff'/><rect x='126' y='122' width='10' height='16' fill='#fff'/><rect x='148' y='122' width='10' height='16' fill='#fff'/><rect x='100' y='145' width='54' height='32' fill='#ffd47a'/><circle cx='95' cy='68' r='10' fill='#ffd47a'/></svg><span class="sg" style="background:#2c7a4f">초록모자 마을</span></div>
+      <div class="bd" data-k="cave"><svg viewBox="0 0 180 140" width="101" height="78"><path d='M5 140 C10 62 58 22 92 22 C132 22 172 62 176 140Z' fill='#d6ebf5'/><path d='M30 70 C50 40 75 30 92 30' stroke='#fff' stroke-width='8' fill='none' stroke-linecap='round'/><path d='M58 140 V110 a32 32 0 0 1 64 0 V140Z' fill='#1d3a52'/><ellipse cx='90' cy='125' rx='22' ry='14' fill='#7fc3e8' opacity='.55'/><path d='M62 98 L68 112 L74 92 L80 108 L88 82 L94 104 L102 86 L108 108 L114 92 L120 104' fill='#fff'/></svg><span class="sg" style="background:#4f88aa">서리 동굴</span></div>
+      <div class="bd" data-k="forest"><svg viewBox="0 0 180 215" width="101" height="120"><rect x='40' y='187' width='10' height='28' fill='#5b3a24'/><polygon points='45,50 75,132.5 59,132.5 89,191 1,191 31,132.5 15,132.5' fill='#2c5a3e'/><polygon points='45,50 57,70 33,70' fill='#fff'/><path d='M19 134.5 L33 130.5 M57 130.5 L71 134.5' stroke='#fff' stroke-width='5' stroke-linecap='round'/><rect x='130' y='187' width='10' height='28' fill='#5b3a24'/><polygon points='135,75 165,145 149,145 179,191 91,191 121,145 105,145' fill='#2c5a3e'/><polygon points='135,75 147,95 123,95' fill='#fff'/><path d='M109 147 L123 143 M147 143 L161 147' stroke='#fff' stroke-width='5' stroke-linecap='round'/><rect x='85' y='187' width='10' height='28' fill='#5b3a24'/><polygon points='90,5 120,110 104,110 134,191 46,191 76,110 60,110' fill='#2c5a3e'/><polygon points='90,5 102,25 78,25' fill='#fff'/><path d='M64 112 L78 108 M102 108 L116 112' stroke='#fff' stroke-width='5' stroke-linecap='round'/></svg><span class="sg" style="background:#3c6b4d">잠든 숲</span></div>
+      <div class="bd" data-k="ruin"><svg viewBox="0 0 180 205" width="101" height="115"><circle cx='146' cy='14' r='10' fill='#6b6672' opacity='.55'/><circle cx='160' cy='6' r='7' fill='#6b6672' opacity='.4'/><rect x='118' y='22' width='20' height='65' fill='#3a363f' transform='rotate(12 128 87)'/><path d='M15 205 V75 L40 90 L55 64 L80 84 L100 58 L120 78 L140 68 L165 94 V205Z' fill='#4a4650'/><path d='M15 75 L40 90 L55 64 L80 84 L100 58' stroke='#fff' stroke-width='5' fill='none' stroke-linejoin='round' stroke-linecap='round' opacity='.85'/><rect x='35' y='112' width='24' height='28' fill='#2a2730'/><rect x='118' y='112' width='24' height='28' fill='#9b7bd6' opacity='.7'/><rect x='76' y='150' width='36' height='55' fill='#2a2730'/><path d='M72 162 L116 172 M72 186 L116 178' stroke='#7a5a3e' stroke-width='5'/></svg><span class="sg" style="background:#3b3840">옛 공장 폐허</span></div>
+    </div>
+    <div class="door-gap"><b>✦</b>인간계로<br>이어진 문</div>
+    <div class="street city">
+      <div class="bd" data-k="shop"><svg viewBox="0 0 160 180" width="90" height="101"><rect x='10' y='42' width='140' height='138' fill='#f2e6d8'/><rect x='4' y='34' width='152' height='12' rx='6' fill='#fff'/><path d='M14 92 H146 V104 Q135 114 124 104 Q113 114 102 104 Q91 114 80 104 Q69 114 58 104 Q47 114 36 104 Q25 114 14 104Z' fill='#7d4f95'/><rect x='36' y='92' width='14' height='12' fill='#fff' opacity='.85'/><rect x='80' y='92' width='14' height='12' fill='#fff' opacity='.85'/><rect x='124' y='92' width='14' height='12' fill='#fff' opacity='.85'/><rect x='22' y='120' width='72' height='48' fill='#ffd47a'/><rect x='34' y='140' width='16' height='28' fill='#c23b32'/><rect x='58' y='146' width='18' height='22' fill='#2c7a4f'/><rect x='108' y='118' width='32' height='62' fill='#5b3a6e'/><circle cx='124' cy='112' r='6' fill='#3c8a4f'/><circle cx='121' cy='115' r='2' fill='#e0463b'/><circle cx='127' cy='115' r='2' fill='#e0463b'/><rect x='30' y='56' width='100' height='24' rx='4' fill='#5b3a6e'/><text x='80' y='73' font-size='13' fill='#f0cf86' text-anchor='middle' font-family='Jua'>MISTLETOE</text></svg><span class="sg" style="background:#7d4f95">미슬토 부티크</span></div>
+    </div>
+  </div>
+  <div class="panel" id="panel"></div>
+</section>
+
+<section>
+  <div class="ttl"><h2>북극의 사람들</h2></div>
+  <div class="cast">
+    <div class="hang"><div class="ball" style="background-image:url(img/adrian.jpg)"></div><div class="who">아드리안 크링글</div><span class="tag">붉은모자 · 의회 의장</span><q>절차를 건너뛴 결과가 지금 이 공장입니다.</q></div>
+    <div class="hang"><div class="ball" style="background-image:url(img/blitzen.jpg)"></div><div class="who">블리첸</div><span class="tag">순록 · 대표 대리</span><q>대표가 괜찮다면 괜찮은 거다. 괜찮다고!</q></div>
+    <div class="hang"><div class="ball" style="background-image:url(img/elowen.jpg)"></div><div class="who">엘로웬 실바</div><span class="tag">초록모자 · 대장간 장인</span><q>급한 쪽이 비싸게 사는 법이고요.</q></div>
+    <div class="hang"><div class="ball" style="background-image:url(img/nicholas.jpg)"></div><div class="who">니콜라스 블랙우드</div><span class="tag">검은모자 · 수장</span><q>자네가 여기까지 올 줄은 몰랐네.</q></div>
+  </div>
+  <div class="mini">
+    <div><span style="background-image:url(img/baltro.jpg)"></span><b>바르톨로</b></div>
+    <div><span style="background-image:url(img/ophelia.jpg)"></span><b>오필리아</b></div>
+    <div><span style="background-image:url(img/dashe.jpg)"></span><b>대셔</b></div>
+    <div><span style="background-image:url(img/fiona.jpg)"></span><b>피오나</b></div>
+    <div><span style="background-image:url(img/mirabelle.jpg)"></span><b>미라벨</b></div>
+    <div><span style="background-image:url(img/sera.jpg)"></span><b>윤세라</b></div>
+    <div><span style="background-image:url(img/morgana.jpg)"></span><b>모르가나</b></div>
+    <div><span style="background-image:url(img/kasper.jpg)"></span><b>카스퍼</b></div>
+    <div><span style="background-image:url(img/pinch.jpg)"></span><b>핀치</b></div>
+  </div>
+</section>
+
+<section>
+  <div class="ttl"><h2>의회 공식 기념사진</h2><p>세 마을 대표가 처음으로 한 장에 담긴 사진. 재촬영은 거부당했어요.</p></div>
+  <div class="shelf-wrap">
+    <div class="stand">
+      <span class="leg"></span>
+      <div class="bow">🎀</div>
+      <div class="frame"><div class="mat"><img src="img/site/family.jpg" alt="세 대표 단체 사진"><p>Merry Christmas from the North Pole</p></div></div>
+    </div>
+    <div class="mantel"><div class="garl"></div></div>
+    <div class="plate">제 1회 산타 의회 공식 기념사진 · 촬영 직후 해산</div>
+  </div>
+</section>
+<footer>산타 선물 공장 · 로판AI · by lollo</footer>
+
+<script>
+  const s=document.getElementById('snow');
+  for(let i=0;i<70;i++){const f=document.createElement('i');const z=2+Math.random()*5;
+    f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${.4+Math.random()*.6};animation-duration:${7+Math.random()*8}s;animation-delay:${-Math.random()*14}s`;s.appendChild(f)}
+  const msgs=['코어 덮개 여는 중…','설계도 펼치는 중…','순록에게 당근 주는 중…','포장지 자르는 중…','종 닦는 중…','엘로웬과 값 흥정하는 중…','블리첸 달래는 중…','의회 결재 기다리는 중…','코어 점등!'];
+  const gate=document.getElementById('gate'),load=document.getElementById('load'),bar=document.getElementById('bar'),pct=document.getElementById('pct'),msg=document.getElementById('msg'),core=document.getElementById('core');
+  function run(){gate.classList.add('hide');load.classList.add('on');let p=0;
+    const t=setInterval(()=>{p=Math.min(100,p+2+Math.random()*5);bar.style.width=p+'%';pct.textContent=Math.floor(p)+'%';
+      msg.textContent=msgs[Math.min(msgs.length-1,Math.floor(p/100*(msgs.length-1)))];
+      if(p>=100){clearInterval(t);core.classList.add('lit');setTimeout(()=>{load.classList.remove('on');document.body.classList.remove('locked');window.startMain&&startMain()},1100)}},120)}
+  document.getElementById('startBtn').onclick=run;
+  const aL=document.getElementById('bgmLoad'),aM=document.getElementById('bgmMain'),mute=document.getElementById('mute');
+  let muted=false; aL.volume=.6; aM.volume=0;
+  function fadeTo(a,v,ms){const s=a.volume,st=Date.now();const id=setInterval(()=>{const k=Math.max(0,Math.min(1,(Date.now()-st)/ms));a.volume=Math.max(0,Math.min(1,s+(v-s)*k));if(k>=1)clearInterval(id)},50)}
+  document.getElementById('startBtn').addEventListener('click',()=>{aL.play().catch(()=>{});mute.classList.add('show')});
+  window.startMain=()=>{if(aM.dataset.on)return;aM.dataset.on=1;fadeTo(aL,0,1500);aM.play().catch(()=>{});fadeTo(aM,muted?0:.5,2000);setTimeout(()=>aL.pause(),1600)};
+  mute.onclick=()=>{muted=!muted;mute.textContent=muted?'🔕':'🔔';[aL,aM].forEach(a=>a.muted=muted)};  const IMG='img/';
+  const MAP={
+    red:{n:'붉은모자 마을',d:'산타 의회와 마법 도서관, 선물 심사소가 있는 곳. 규율로 북극을 이끌어요.',p:[['adrian','아드리안 크링글','마을 대표 · 산타 의회 의장','근거 없는 추측은 받지 않습니다.'],['ophelia','오필리아 퀼','마법 도서관 사서','서고에서는 조용히 해 주세요…']]},
+    deer:{n:'순록 마을',d:'썰매 공방과 순록 목장, 항로 관측소. 코어가 멈춘 뒤 동력이 끊겼어요.',p:[['blitzen','블리첸','마을 대표 대리','도움 같은 거 필요 없다!'],['dashe','대셔','썰매 정비공','돈 되는 일이면 뭐든 맡겨!']]},
+    green:{n:'초록모자 마을',d:'대장간과 연금술 공방, 재료 시장. 도움엔 언제나 대가가 따라요.',p:[['elowen','엘로웬 실바','마을 대표 · 대장간 장인','값은… 정해 볼래요?'],['fiona','피오나 리프','재료 시장 상인','시장 소문은 나한테 물어봐.']]},
+    factory:{n:'선물 공장',d:'세 마을 한가운데. 꺼진 크리스마스 코어가 잠들어 있어요.',p:[['baltro','바르톨로','공장 현장 반장','싸우는 건 나중에 하자고.']]},
+    shop:{n:'미슬토 부티크',d:'인간계 도심 골목의 선물 가게. 북극으로 이어지는 문이 숨어 있어요.',p:[['mirabelle','미라벨 로즈','부티크 점장','찾으시는 물건 있으세요?'],['sera','윤세라','부티크 단골','오늘은 뭐가 새로 들어왔어?']]},
+    cave:{n:'서리 동굴',d:'순록 마을 북쪽의 얼음 동굴. 깊이 들어갈수록 위험해요.',p:[['kasper','카스퍼 노르드','동굴 깊은 곳','……']]},
+    forest:{n:'잠든 숲',d:'초록모자 마을 외곽. 깨우면 숲이 길을 바꿔요.',p:[['pinch','핀치','숲 외곽의 밀수상','헤헤, 필요한 거 있으십니까?']]},
+    ruin:{n:'옛 공장 폐허',d:'무너진 굴뚝과 녹슨 컨베이어. 검은모자의 거점이에요.',p:[['nicholas','니콜라스 블랙우드','검은모자 수장','돌아가게.'],['morgana','모르가나 소른','니콜라스의 부관','더 다가오지 마십시오.']]}
+  };
+  const panel=document.getElementById('panel');
+  function show(k){const m=MAP[k];document.querySelectorAll('.bd').forEach(x=>x.classList.toggle('sel',x.dataset.k===k));
+    panel.innerHTML=`<h3>${m.n}</h3><div class="desc">${m.d}</div><div class="res">${m.p.map(p=>`<div class="p"><span style="background-image:url(${IMG}${p[0]}.jpg)"></span><div><b>${p[1]}</b><small>${p[2]}</small><em>“${p[3]}”</em></div></div>`).join('')}</div>`}
+  document.querySelectorAll('.bd').forEach(x=>x.onclick=()=>show(x.dataset.k));
+  show('red');
+</script>
+</body>
+</html>
