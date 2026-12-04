@@ -58,15 +58,18 @@
   /* cast as ornaments */
   .cast{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:start}
   .hang{text-align:center;position:relative;padding-top:60px}
-  .hang::before{content:'';position:absolute;top:0;left:50%;width:2px;height:62px;background:var(--gold)}
+  .hang::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:2px;height:62px;background:var(--gold)}
   .ball{width:180px;height:180px;margin:0 auto;border-radius:50%;background-size:cover;background-position:center 15%;border:6px solid var(--gold);box-shadow:0 10px 0 rgba(0,0,0,.25),inset 0 0 0 4px rgba(255,255,255,.25);position:relative}
   .ball::before{content:'';position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:30px;height:16px;background:var(--gold);border-radius:4px 4px 2px 2px}
-  .hang:nth-child(2) .ball,.hang:nth-child(4) .ball{margin-top:30px}
+  .ball{cursor:pointer;transition:transform .25s}
+  .ball:hover{transform:scale(1.05) rotate(-3deg)}
   .hang .who{margin-top:16px;font-family:'Jua';font-size:20px}
   .hang .tag{display:inline-block;margin-top:6px;font-size:12px;padding:3px 10px;border-radius:10px;background:var(--red);color:#fff}
   .hang q{display:block;margin-top:10px;font-size:13px;color:#c9d3c9;quotes:'“' '”'}
   .mini{margin-top:50px;display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
-  .mini div{text-align:center;width:88px}
+  .mini div{text-align:center;width:88px;cursor:pointer}
+  .mini span{transition:transform .2s}
+  .mini div:hover span{transform:scale(1.08)}
   .mini span{display:block;width:80px;height:80px;margin:0 auto;border-radius:50%;background-size:cover;background-position:center 15%;border:4px solid var(--red)}
   .mini div:nth-child(even) span{border-color:#35925f}
   .mini b{display:block;margin-top:6px;font-weight:400;font-size:13px}
@@ -116,25 +119,47 @@
   .street{position:relative;display:flex;align-items:flex-end;gap:6px;padding:0 14px 46px;flex:none}
   .street::after{content:'';position:absolute;left:0;right:0;bottom:8px;height:42px;border-radius:14px 14px 20px 20px;background:linear-gradient(#ffffff,#dfe9ec);box-shadow:0 12px 20px rgba(0,0,0,.45),inset 0 -6px 0 #c5d4d8}
   .street.city::after{background:linear-gradient(#b9bcc2,#8d9097);box-shadow:0 12px 20px rgba(0,0,0,.45),inset 0 -6px 0 #74777e}
-  .bd{position:relative;z-index:1;cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:transform .3s}
-  .bd svg{display:block;transition:filter .3s}
-  .bd:hover{transform:translateY(-6px)}
-  .bd.sel{transform:translateY(-10px)}
+  .bd{position:relative;z-index:1;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+  .bd svg{display:block;transition:filter .3s,transform .3s}
+  .bd:hover svg{transform:translateY(-6px)}
+  .bd.sel svg{transform:translateY(-10px)}
   .bd.sel svg{filter:drop-shadow(0 0 16px rgba(240,207,134,.85))}
-  .bd .sg{position:absolute;bottom:-36px;white-space:nowrap;font-family:'Jua';font-size:14px;color:#fff;padding:3px 12px;border-radius:8px;box-shadow:0 3px 0 rgba(0,0,0,.25);z-index:3}
+  .bd .sg{position:absolute;bottom:-36px;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:'Jua';font-size:14px;color:#fff;padding:3px 12px;border-radius:8px;box-shadow:0 3px 0 rgba(0,0,0,.25);z-index:3}
   .bd.sel .sg{outline:2px solid var(--gold);outline-offset:1px}
   .door-gap{align-self:center;white-space:nowrap;flex:none;text-align:center;color:var(--gold);font-size:12px;line-height:1.5;padding-bottom:40px;opacity:.9}
   .door-gap b{display:block;font-size:26px;letter-spacing:4px}  .panel{margin-top:40px;background:var(--card);border:2px solid rgba(240,207,134,.4);border-radius:20px;padding:24px;min-height:150px}
   .panel h3{font-family:'Jua';font-weight:400;font-size:24px;color:var(--gold)}
   .panel .desc{margin-top:6px;font-size:14px;color:#c9d3c9}
   .res{margin-top:18px;display:flex;gap:18px;flex-wrap:wrap}
-  .res .p{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.05);border-radius:14px;padding:10px 16px 10px 10px;min-width:250px}
+  .res .p{cursor:pointer;transition:background .2s;display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.05);border-radius:14px;padding:10px 16px 10px 10px;min-width:250px}
   .res .p span{width:64px;height:64px;border-radius:50%;background-size:cover;background-position:center 15%;border:3px solid var(--gold);flex:none}
   .res .p b{font-family:'Jua';font-weight:400;font-size:18px;display:block}
   .res .p small{font-size:12px;color:var(--red2)}
+  .res .p:hover{background:rgba(240,207,134,.12)}
   .res .p em{display:block;font-style:normal;font-size:13px;color:#c9d3c9;margin-top:2px}  footer{margin-top:40px;background:var(--snow);color:#1d3b2c;text-align:center;padding:30px;font-family:'Jua';position:relative}
   footer::before{content:'';position:absolute;left:0;right:0;top:-24px;height:24px;background:radial-gradient(ellipse 22px 24px at 50% 100%,var(--snow) 98%,transparent) 0 0/44px 24px repeat-x}
+  /* ---------- PROFILE ---------- */
+  .pf{position:fixed;inset:0;z-index:95;background:rgba(6,18,13,.82);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+  .pf.on{opacity:1;pointer-events:auto}
+  .pf .box{position:relative;display:flex;gap:30px;align-items:center;max-width:860px;width:100%;background:var(--card);border:3px solid var(--gold);border-radius:24px;padding:28px;box-shadow:0 30px 60px rgba(0,0,0,.6);transform:scale(.94);transition:transform .3s}
+  .pf.on .box{transform:scale(1)}
+  .pf .box::before{content:'';position:absolute;inset:8px;border:1px dashed rgba(240,207,134,.35);border-radius:18px;pointer-events:none}
+  .pf img{width:360px;height:360px;object-fit:cover;object-position:center 15%;border-radius:18px;border:5px solid var(--snow);flex:none;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+  .pf .info{flex:1;min-width:0}
+  .pf .aff{display:inline-block;font-size:13px;padding:3px 12px;border-radius:10px;background:var(--red);color:#fff}
+  .pf h3{font-family:'Jua';font-weight:400;font-size:36px;color:var(--gold);margin-top:10px;line-height:1.2}
+  .pf dl{margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:15px}
+  .pf dt{color:var(--gold);font-family:'Jua'}
+  .pf dd{color:var(--text);line-height:1.6}
+  .pf q{display:block;margin-top:18px;padding:12px 16px;border-left:4px solid var(--red);background:rgba(255,255,255,.05);border-radius:0 10px 10px 0;font-size:15px;color:#e9e2d4;quotes:'“' '”'}
+  .pf .x{position:absolute;top:12px;right:14px;width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);background:var(--bg);color:var(--gold);font-size:22px;cursor:pointer;line-height:1;z-index:2}
+  .pf .x:hover{background:var(--red);color:#fff}
   @media (max-width:760px){
+    .pf .box{flex-direction:column;gap:16px;padding:20px;max-height:92vh;overflow:auto}
+    .pf img{width:min(280px,70vw);height:min(280px,70vw)}
+    .pf h3{font-size:28px;text-align:center}
+    .pf .aff{display:table;margin:0 auto}
+  }  @media (max-width:760px){
     .hero{height:520px}
     .sign{width:280px}
     .board{height:120px}
@@ -146,7 +171,7 @@
     .count .colon{display:none}
     .cards,.cast{grid-template-columns:repeat(2,1fr)}
     .ball{width:130px;height:130px}
-    .hang:nth-child(2) .ball,.hang:nth-child(4) .ball{margin-top:0}
+
     .frame{padding:14px}
     .frame img{width:min(260px,64vw);height:min(260px,64vw)}
     .streetwrap{justify-content:flex-start}
@@ -229,21 +254,21 @@
 <section>
   <div class="ttl"><h2>북극의 사람들</h2></div>
   <div class="cast">
-    <div class="hang"><div class="ball" style="background-image:url(img/adrian.jpg)"></div><div class="who">아드리안 크링글</div><span class="tag">붉은모자 · 의회 의장</span><q>절차를 건너뛴 결과가 지금 이 공장입니다.</q></div>
-    <div class="hang"><div class="ball" style="background-image:url(img/blitzen.jpg)"></div><div class="who">블리첸</div><span class="tag">순록 · 대표 대리</span><q>대표가 괜찮다면 괜찮은 거다. 괜찮다고!</q></div>
-    <div class="hang"><div class="ball" style="background-image:url(img/elowen.jpg)"></div><div class="who">엘로웬 실바</div><span class="tag">초록모자 · 대장간 장인</span><q>급한 쪽이 비싸게 사는 법이고요.</q></div>
-    <div class="hang"><div class="ball" style="background-image:url(img/nicholas.jpg)"></div><div class="who">니콜라스 블랙우드</div><span class="tag">검은모자 · 수장</span><q>자네가 여기까지 올 줄은 몰랐네.</q></div>
+    <div class="hang"><div class="ball" data-id="adrian" style="background-image:url(img/adrian.jpg)"></div><div class="who">아드리안 크링글</div><span class="tag">붉은모자 · 의회 의장</span><q>절차를 건너뛴 결과가 지금 이 공장입니다.</q></div>
+    <div class="hang"><div class="ball" data-id="blitzen" style="background-image:url(img/blitzen.jpg)"></div><div class="who">블리첸</div><span class="tag">순록 · 대표 대리</span><q>대표가 괜찮다면 괜찮은 거다. 괜찮다고!</q></div>
+    <div class="hang"><div class="ball" data-id="elowen" style="background-image:url(img/elowen.jpg)"></div><div class="who">엘로웬 실바</div><span class="tag">초록모자 · 대장간 장인</span><q>급한 쪽이 비싸게 사는 법이고요.</q></div>
+    <div class="hang"><div class="ball" data-id="nicholas" style="background-image:url(img/nicholas.jpg)"></div><div class="who">니콜라스 블랙우드</div><span class="tag">검은모자 · 수장</span><q>자네가 여기까지 올 줄은 몰랐네.</q></div>
   </div>
   <div class="mini">
-    <div><span style="background-image:url(img/baltro.jpg)"></span><b>바르톨로</b></div>
-    <div><span style="background-image:url(img/ophelia.jpg)"></span><b>오필리아</b></div>
-    <div><span style="background-image:url(img/dashe.jpg)"></span><b>대셔</b></div>
-    <div><span style="background-image:url(img/fiona.jpg)"></span><b>피오나</b></div>
-    <div><span style="background-image:url(img/mirabelle.jpg)"></span><b>미라벨</b></div>
-    <div><span style="background-image:url(img/sera.jpg)"></span><b>윤세라</b></div>
-    <div><span style="background-image:url(img/morgana.jpg)"></span><b>모르가나</b></div>
-    <div><span style="background-image:url(img/kasper.jpg)"></span><b>카스퍼</b></div>
-    <div><span style="background-image:url(img/pinch.jpg)"></span><b>핀치</b></div>
+    <div data-id="baltro"><span style="background-image:url(img/baltro.jpg)"></span><b>바르톨로</b></div>
+    <div data-id="ophelia"><span style="background-image:url(img/ophelia.jpg)"></span><b>오필리아</b></div>
+    <div data-id="dashe"><span style="background-image:url(img/dashe.jpg)"></span><b>대셔</b></div>
+    <div data-id="fiona"><span style="background-image:url(img/fiona.jpg)"></span><b>피오나</b></div>
+    <div data-id="mirabelle"><span style="background-image:url(img/mirabelle.jpg)"></span><b>미라벨</b></div>
+    <div data-id="sera"><span style="background-image:url(img/sera.jpg)"></span><b>윤세라</b></div>
+    <div data-id="morgana"><span style="background-image:url(img/morgana.jpg)"></span><b>모르가나</b></div>
+    <div data-id="kasper"><span style="background-image:url(img/kasper.jpg)"></span><b>카스퍼</b></div>
+    <div data-id="pinch"><span style="background-image:url(img/pinch.jpg)"></span><b>핀치</b></div>
   </div>
 </section>
 
@@ -259,6 +284,7 @@
     <div class="plate">제 1회 산타 의회 공식 기념사진 · 촬영 직후 해산</div>
   </div>
 </section>
+<div class="pf" id="pf"><div class="box"><button class="x" id="pfx" aria-label="닫기">×</button><img id="pfImg" alt=""><div class="info"><span class="aff" id="pfAff"></span><h3 id="pfName"></h3><dl><dt>나이</dt><dd id="pfAge"></dd><dt>종족</dt><dd id="pfRace"></dd><dt>특징</dt><dd id="pfTrait"></dd></dl><q id="pfQ"></q></div></div></div>
 <footer>산타 선물 공장 · 로판AI · by lollo</footer>
 
 <script>
@@ -290,9 +316,32 @@
   };
   const panel=document.getElementById('panel');
   function show(k){const m=MAP[k];document.querySelectorAll('.bd').forEach(x=>x.classList.toggle('sel',x.dataset.k===k));
-    panel.innerHTML=`<h3>${m.n}</h3><div class="desc">${m.d}</div><div class="res">${m.p.map(p=>`<div class="p"><span style="background-image:url(${IMG}${p[0]}.jpg)"></span><div><b>${p[1]}</b><small>${p[2]}</small><em>“${p[3]}”</em></div></div>`).join('')}</div>`}
+    panel.innerHTML=`<h3>${m.n}</h3><div class="desc">${m.d}</div><div class="res">${m.p.map(p=>`<div class="p" data-pid="${p[0]}"><span style="background-image:url(${IMG}${p[0]}.jpg)"></span><div><b>${p[1]}</b><small>${p[2]}</small><em>“${p[3]}”</em></div></div>`).join('')}</div>`}
   document.querySelectorAll('.bd').forEach(x=>x.onclick=()=>show(x.dataset.k));
-  show('red');
+  const PEOPLE={
+    adrian:['아드리안 크링글','붉은모자 마을 대표 · 산타 의회 의장','30대 초반 외견','산타','규율과 절차가 먼저인 냉철한 의장. 감정을 드러내지 않고, 근거 없는 말은 받아 주지 않는다.','절차를 건너뛴 결과가 지금 이 공장입니다.'],
+    blitzen:['블리첸','순록 마을 대표 대리','20대 초반 외견','순록 수인','다친 아버지 대신 대표 자리를 떠맡은 동력부 막내 기술자. 어른스러운 척하지만, 말이 꼬이면 결론만 크게 외친다.','대표가 괜찮다면 괜찮은 거다. 괜찮다고!'],
+    elowen:['엘로웬 실바','초록모자 마을 대표 · 대장간 장인','20대 후반 외견','엘프','북극 최고의 장인. 모든 걸 거래로 보고, 늘 이득 보는 쪽의 편에 선다.','급한 쪽이 비싸게 사는 법이고요.'],
+    nicholas:['니콜라스 블랙우드','검은모자 수장','30대 후반 외견','산타','자격을 박탈당한 옛 배송 산타. 조용하고 품위 있지만, 의회를 향한 분노를 깊이 눌러 두었다.','자네가 여기까지 올 줄은 몰랐네.'],
+    baltro:['바르톨로','선물 공장 현장 반장','40대 중반 외견','산타','코어를 20년 돌본 호탕한 반장. 세 마을의 다툼에 질려 공장 일만 한다.','싸우는 건 나중에 하자고.'],
+    ophelia:['오필리아 퀼','붉은모자 마을 · 마법 도서관 사서','20대 중반 외견','산타','수줍고 조심스럽지만, 서고 규칙을 어기면 조용히 출입을 막는다. 금서칸 열쇠를 가진 유일한 사람.','서고에서는 조용히 해 주세요…'],
+    dashe:['대셔','순록 마을 · 썰매 정비공','20대 초반 외견','순록 수인','생기 넘치는 말괄량이. 마른 몸과 달리 썰매 부품을 혼자 나를 만큼 힘이 세다. 꿈은 자기 썰매 마련.','돈 되는 일이면 뭐든 맡겨!'],
+    fiona:['피오나 리프','초록모자 마을 · 재료 시장 상인','20대 중반 외견','엘프','나른하고 요염한 시장 상인. 시장 소문이라면 모르는 게 없다.','시장 소문은 나한테 물어봐.'],
+    mirabelle:['미라벨 로즈','미슬토 부티크 점장','30대 초반 외견','산타','인간계 파견 10년 차, 위장의 달인. 물건을 물으면 학술 발표하듯 진지하게 설명한다.','찾으시는 물건 있으세요?'],
+    sera:['윤세라','미슬토 부티크 단골 · 사업가','40대','인간','매년 12월마다 수상한 대량 주문을 넣는 큰손. 이 가게가 평범하지 않다는 걸 눈치챈 듯하다.','오늘은 뭐가 새로 들어왔어?'],
+    morgana:['모르가나 소른','검은모자 · 니콜라스의 부관','30대 외견','산타','니콜라스와 함께 박탈된 옛 배송 동료. 니콜라스만 따르고, 나머지 검은모자는 경멸한다.','더 다가오지 마십시오.'],
+    kasper:['카스퍼 노르드','서리 동굴 심층부','알 수 없음','변질 산타','마력 오염으로 정신이 무너진 옛 산타. 대화보다 공격이 먼저다.','……'],
+    pinch:['핀치','잠든 숲 외곽 · 밀수상','20대 외견','엘프','굽실거리는 이탈자 밀수상. 겁주면 술술 불고, 돈 되면 누구에게든 붙는다.','헤헤, 필요한 거 있으십니까?']
+  };
+  const pf=document.getElementById('pf');
+  function openPf(id){const p=PEOPLE[id];if(!p)return;
+    pfImg.src=IMG+id+'.jpg';pfName.textContent=p[0];pfAff.textContent=p[1];pfAge.textContent=p[2];pfRace.textContent=p[3];pfTrait.textContent=p[4];pfQ.textContent=p[5];pf.classList.add('on')}
+  function closePf(){pf.classList.remove('on')}
+  document.getElementById('pfx').onclick=closePf;
+  pf.addEventListener('click',e=>{if(e.target===pf)closePf()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closePf()});
+  document.querySelectorAll('[data-id]').forEach(x=>x.addEventListener('click',()=>openPf(x.dataset.id)));
+  panel.addEventListener('click',e=>{const c=e.target.closest('.p');if(c)openPf(c.dataset.pid)});  show('red');
 </script>
 </body>
 </html>
