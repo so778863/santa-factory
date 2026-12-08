@@ -8,22 +8,21 @@
 <meta property="og:title" content="산타 공장 알바">
 <meta property="og:description" content="크리스마스 대목의 북극에서 알바하고, 가게 차리고, 축제를 즐기기.">
 <meta property="og:image" content="https://so778863.github.io/santa-factory/img/site/alba-bg.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <style>
-  :root{--navy:#0c1638;--navy2:#132150;--line:#2b3d78;--red:#c8342b;--red2:#a82820;--cream:#f6efe2;--gold:#e7c27a;--gold2:#c99a45;--lamp:#ffd77a;--text:#f3f0ea;--mute:#b9c0d8}
+  :root{--navy:#163826;--navy2:#1e4733;--line:#3b6b4f;--red:#c8342b;--red2:#a82820;--cream:#f6efe2;--gold:#e9c27a;--gold2:#c99a45;--lamp:#ffd77a;--yellow:#e9b949;--text:#f3f0ea;--mute:#c3d2c4}
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
+  html,body{height:100%;overflow:hidden}
+  body{display:flex;flex-direction:column;height:100vh;height:100dvh}
   body{background:var(--navy);color:var(--text);font-family:'Gowun Dodum',sans-serif;line-height:1.6;overflow-x:hidden}
   .jua{font-family:'Jua',sans-serif;font-weight:400}
-  .bg{position:fixed;inset:0;z-index:-2;background:url(../img/site/alba-bg.jpg) center bottom/cover}
-  .bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,40,.25),rgba(8,14,40,0) 40%,rgba(8,14,40,.15));transition:background .4s}
-  body.inner .bg::after{background:rgba(8,14,40,.55)}
+  .bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(rgba(233,194,122,.16) 1.5px,transparent 2px) 0 0/48px 48px,radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 2px) 24px 24px/48px 48px,var(--navy)}
   .snow{position:fixed;inset:0;pointer-events:none;z-index:40}
   .snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:fall linear infinite}
   @keyframes fall{to{transform:translate(40px,105vh)}}
 
   /* nav */
-  nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18px;height:62px;padding:0 24px;background:rgba(10,18,48,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(231,194,122,.25)}
+  nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18px;height:62px;padding:0 24px;background:rgba(18,46,31,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(231,194,122,.25)}
   .logo{flex-shrink:0;display:flex;align-items:center;gap:8px;color:var(--cream);font-size:19px;text-decoration:none}
   .logo b{color:#ff8f7f;font-weight:400}
   .menu{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
@@ -32,50 +31,53 @@
   .menu a:hover{color:var(--cream)}
   .menu a.on{background:var(--red);color:#fff}
 
-  .view{display:none;min-height:calc(100vh - 62px)}
-  .view.on{display:block;animation:fade .4s}
+  main{position:relative;flex:1;min-height:0;overflow:hidden;overflow:clip}
+  .track{display:flex;height:100%;transition:transform .8s cubic-bezier(.65,0,.25,1);will-change:transform}
+  .view{position:relative;flex:0 0 100%;height:100%;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+  .view>*{opacity:.25;transform:translateY(16px) scale(.98);transition:opacity .5s .35s,transform .6s .35s}
+  .view.on>*{opacity:1;transform:none}
+  .edge{position:absolute;bottom:0;width:120px;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));z-index:1}
+  .pager{position:fixed;left:50%;bottom:16px;z-index:35;display:flex;align-items:center;gap:10px;padding:6px 8px;transform:translateX(-50%);border-radius:24px;background:rgba(18,46,31,.92);border:1px solid var(--line);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+  .pager button{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;border-radius:50%;background:var(--red);color:#fff;font-size:14px;cursor:pointer}
+  .pager button:disabled{background:#2c5a41;color:#6f9480;cursor:default}
+  .pdots{display:flex;gap:7px}
+  .pdots a{width:9px;height:9px;border-radius:5px;background:#4d7c62;transition:.3s}
+  .pdots a.on{width:24px;background:var(--gold)}
+  .pname{min-width:52px;text-align:center;font-size:14px;color:var(--cream)}
   @keyframes fade{from{opacity:0;transform:translateY(8px)}}
 
   /* home */
-  #home{display:none;flex-direction:column;align-items:center;padding:36px 16px 60px;text-align:center}
-  #home.on{display:flex}
-  .hello{font-size:15px;letter-spacing:6px;color:var(--gold)}
-  .bigt{margin-top:2px;font-size:62px;line-height:1.1;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.5)}
+  .home-in{position:relative;display:flex;align-items:center;justify-content:center;gap:36px;max-width:1140px;margin:0 auto;padding:96px 28px 100px}
+  #home{position:relative}
+  .garland{position:absolute;left:0;right:0;top:0;height:78px;background:url(stk/lights.png) repeat-x 0 0/auto 78px;opacity:.95}
+  .dots{position:absolute;inset:0;pointer-events:none}
+  .dots i{position:absolute;font-style:normal;line-height:1}
+  .hero-text{position:relative;z-index:2;flex:1;max-width:450px}
+  .merry{font-size:24px;letter-spacing:6px;color:var(--cream)}
+  .script{font-family:'Dancing Script',cursive;font-size:104px;line-height:.9;color:var(--gold);text-shadow:0 4px 0 rgba(0,0,0,.18)}
+  .bigt{margin-top:14px;font-size:40px;line-height:1.15;color:#fff}
   .bigt span{color:#ff8f7f}
-  .sub{margin-top:12px;font-size:16px;color:#e6e9f5;text-shadow:0 2px 8px rgba(0,0,0,.6)}
-
-  .gift{position:relative;width:min(360px,76vw,46vh);margin-top:78px}
-  .bow{position:absolute;left:50%;top:-70px;width:190px;height:80px;transform:translateX(-50%);z-index:3}
-  .bow::before,.bow::after{content:'';position:absolute;top:8px;width:86px;height:58px;border:14px solid var(--gold);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:transparent;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12),0 4px 0 var(--gold2)}
-  .bow::before{left:0;transform:rotate(-14deg)}
-  .bow::after{right:0;transform:rotate(14deg)}
-  .knot{position:absolute;left:50%;top:-18px;width:42px;height:38px;transform:translateX(-50%);z-index:4;border-radius:10px;background:linear-gradient(180deg,#f2d494,var(--gold2));box-shadow:0 3px 0 #a87a30}
-  .tail{position:absolute;top:4px;width:20px;height:34px;background:var(--gold);z-index:2}
-  .tail.l{left:calc(50% - 30px);transform:rotate(22deg);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
-  .tail.r{right:calc(50% - 30px);transform:rotate(-22deg);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
-  .box{position:relative;aspect-ratio:1/1.02;padding:22px;border-radius:22px;background:linear-gradient(160deg,#d8463b,var(--red) 40%,var(--red2));box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 3px 0 rgba(255,255,255,.18),inset 0 -6px 0 rgba(0,0,0,.18)}
-  .box .band{position:absolute;left:50%;top:0;width:44px;height:22px;transform:translateX(-50%);background:linear-gradient(180deg,#f2d494,var(--gold2))}
-  .box .deco{position:absolute;color:var(--lamp);font-size:16px;line-height:1;text-shadow:0 0 6px rgba(255,215,122,.6)}
-  .win{position:relative;height:100%;overflow:hidden;border-radius:12px;background:radial-gradient(circle at 50% 62%,#ffcf7a 0,#f09a3e 28%,#b4471f 62%,#5c1a10 100%);box-shadow:inset 0 0 0 3px rgba(0,0,0,.25),inset 0 10px 30px rgba(0,0,0,.35)}
-  .curtain{position:absolute;left:0;right:0;top:0;height:28px;background:radial-gradient(circle at 20px 0,#f3e2c2 19.5px,#0000 20px) 0 0/40px 28px repeat-x;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3));z-index:2}
-  .hang{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;z-index:1;animation:sway 3.5s ease-in-out infinite;transform-origin:top center}
-  .hang::before{content:'';width:1px;height:var(--h,40px);background:rgba(255,230,170,.7)}
-  .hang span{color:#fff2c4;text-shadow:0 0 10px #ffd77a;line-height:1}
-  @keyframes sway{50%{transform:rotate(4deg)}}
-  .portrait{position:absolute;left:50%;top:54%;width:58%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:5px solid var(--gold);box-shadow:0 0 0 4px rgba(92,26,16,.5),0 0 40px rgba(255,215,122,.65);background:#5c1a10 center/cover;transition:opacity .6s}
-  .nameplate{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);padding:3px 16px;border-radius:14px;background:var(--cream);color:var(--red2);font-size:16px;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.25);transition:opacity .6s}
-  .home-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .sub{margin-top:10px;font-size:16px;color:var(--mute)}
+  .home-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .hstk{position:absolute;z-index:3;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));animation:bob 4s ease-in-out infinite;pointer-events:none}
+  @keyframes bob{50%{translate:0 -6px}}
+  .blob-wrap{position:relative;flex:1.25;max-width:620px;aspect-ratio:1.2}
+  .blob{position:absolute;inset:7% 5% 6% 6%;border-radius:58% 42% 47% 53%/45% 55% 45% 55%;background:url(../img/site/alba-bg.jpg) center 60%/cover;box-shadow:0 22px 50px rgba(0,0,0,.35)}
   .btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 24px;border-radius:23px;border:0;font:inherit;font-size:16px;cursor:pointer;text-decoration:none}
+  .btn.yellow{background:var(--yellow);color:#3b2a0c;box-shadow:0 4px 0 #b88a24}
   .btn.red{background:var(--red);color:#fff;box-shadow:0 4px 0 var(--red2)}
   .btn.cream{background:var(--cream);color:var(--red2);box-shadow:0 4px 0 #cdbfa3}
 
   /* inner pages */
-  .page{max-width:1000px;margin:0 auto;padding:44px 18px 70px}
-  .title{text-align:center;margin-bottom:28px}
+  .page{max-width:1000px;margin:0 auto;padding:44px 18px 110px}
+  .title{position:relative;text-align:center;margin-bottom:28px}
+  .tstk{position:absolute;top:-6px;width:92px;filter:drop-shadow(0 5px 6px rgba(0,0,0,.35))}
+  .tstk.l{left:calc(50% - 250px);rotate:-10deg}
+  .tstk.r{right:calc(50% - 250px);rotate:10deg}
   .title small{display:block;font-size:13px;letter-spacing:5px;color:var(--gold)}
   .title h2{font-size:36px;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.5)}
   .title p{margin-top:6px;color:#dfe3f2;font-size:15px}
-  .glass{background:rgba(12,22,58,.78);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .glass{background:rgba(28,66,46,.88);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 
   .starts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   .start{overflow:hidden;text-align:center}
@@ -112,7 +114,7 @@
   .job span{display:block;font-size:13px;color:var(--mute)}
   .panel .up{margin-top:14px;text-align:center;font-size:14px;color:var(--gold)}
   .side{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:760px;margin:16px auto 0}
-  .side .chip{background:rgba(12,22,58,.78);font-size:14px;height:32px}
+  .side .chip{background:rgba(28,66,46,.88);font-size:14px;height:32px}
 
   .cal-wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;align-items:start}
   .cal{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding:16px}
@@ -136,7 +138,7 @@
   .up-card .where{text-align:center;font-size:13px;color:var(--gold)}
   .lv{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.06)}
   .lv .bulbs{flex-shrink:0;display:flex;gap:4px}
-  .lv .bulbs i{width:9px;height:9px;border-radius:50%;background:#2a3566}
+  .lv .bulbs i{width:9px;height:9px;border-radius:50%;background:#14301f}
   .lv .bulbs i.on{background:var(--lamp);box-shadow:0 0 6px var(--lamp)}
   .lv b{font-size:15px}
   .lv em{display:block;font-style:normal;font-size:12px;color:var(--mute)}
@@ -153,18 +155,30 @@
 
   .note{max-width:520px;margin:16px auto 0;padding:12px 16px;text-align:center;font-size:14px;color:#dfe3f2}
 
-  .music{position:fixed;right:14px;bottom:14px;z-index:60;width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:var(--navy2);color:var(--gold);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .music{flex-shrink:0;width:38px;height:38px;font-size:17px;border-radius:50%;border:2px solid var(--gold);background:var(--navy2);color:var(--gold);cursor:pointer;display:flex;align-items:center;justify-content:center}
 
   @media (max-width:760px){
-    .bg{background-image:url(../img/site/alba-bg-m.jpg)}
     nav{flex-direction:column;align-items:stretch;gap:0;height:auto;padding:8px 0 6px}
     .logo{justify-content:center;font-size:17px}
     .menu{margin:6px 0 0;padding:0 12px}
     .menu a{height:32px;padding:0 12px;font-size:14px}
-    .view{min-height:calc(100vh - 94px)}
-    .bigt{font-size:44px}
+    .pager{bottom:10px;gap:6px}
+    .pname{display:none}
+    .edge{width:70px}
+    .home-in{flex-direction:column;gap:8px;padding:64px 18px 90px;text-align:center}
+    .garland{height:52px;background-size:auto 52px}
+    .blob-wrap{order:-1;width:100%;flex:none}
+    .hero-text{max-width:none}
+    .home-cta{justify-content:center}
+    .merry{font-size:18px}
+    .script{font-size:68px}
+    .bigt{font-size:32px;margin-top:8px}
     .sub{font-size:14px}
-    .gift{margin-top:70px}
+    .dots,.hero-text .hstk{display:none}
+    .music{position:absolute;right:12px;top:7px;width:30px;height:30px;font-size:14px}
+    .tstk{width:60px;top:4px}
+    .tstk.l{left:-4px}
+    .tstk.r{right:-4px}
     .starts,.ups,.cal-wrap{grid-template-columns:1fr}
     .arrow{width:100%;justify-content:center;transform:rotate(90deg)}
     .step{min-width:100%}
@@ -179,7 +193,6 @@
 <body>
 <div class="bg"></div>
 <div class="snow" id="snow"></div>
-<button class="music" id="music" title="음악 켜기">♪</button>
 <audio id="bgm" src="../music/main.mp3" loop preload="none"></audio>
 
 <nav>
@@ -187,35 +200,39 @@
   <div class="menu jua" id="menu">
     <a href="#home">홈</a><a href="#start">시작</a><a href="#map">마을</a><a href="#cal">달력</a><a href="#grow">성장</a><a href="#people">사람들</a><a href="#tracker">상태창</a>
   </div>
+  <button class="music" id="music" title="음악 켜기">♪</button>
 </nav>
 
 <main>
+<div class="track" id="track">
 <section class="view" id="home">
-  <div class="hello jua">MERRY CHRISTMAS</div>
-  <h1 class="bigt jua">산타 공장 <span>알바</span></h1>
-  <p class="sub">일하고, 장사하고, 축제를 즐기는 북극의 12월</p>
-  <div class="gift">
-    <div class="tail l"></div><div class="tail r"></div>
-    <div class="bow"></div><div class="knot"></div>
-    <div class="box">
-      <div class="band"></div>
-      <span class="deco" style="left:9px;top:40%">✦</span><span class="deco" style="right:9px;top:30%">✦</span><span class="deco" style="left:30%;bottom:4px;font-size:12px">✶</span><span class="deco" style="right:24%;bottom:4px;font-size:12px">✶</span>
-      <div class="win">
-        <div class="curtain"></div>
-        <div class="hang" style="left:16%;--h:46px;animation-delay:-1s"><span style="font-size:20px">★</span></div>
-        <div class="hang" style="left:78%;--h:34px;animation-delay:-2s"><span style="font-size:16px">★</span></div>
-        <div class="hang" style="left:34%;--h:62px;animation-delay:-.5s"><span style="font-size:12px">✦</span></div>
-        <div class="hang" style="left:64%;--h:54px;animation-delay:-1.6s"><span style="font-size:12px">✦</span></div>
-        <div class="portrait" id="portrait"></div>
-        <div class="nameplate jua" id="nameplate"></div>
-      </div>
-    </div>
+  <div class="garland"></div>
+  <div class="dots">
+    <i style="left:3%;top:30%;color:var(--gold);font-size:22px">✦</i><i style="left:40%;top:22%;color:#9fd3b5;font-size:18px">❄</i><i style="left:7%;top:82%;color:#9fd3b5;font-size:24px">❄</i><i style="left:44%;top:88%;color:var(--gold);font-size:16px">✦</i><i style="left:96%;top:60%;color:var(--gold);font-size:18px">✦</i><i style="left:30%;top:70%;color:var(--gold);font-size:12px">✦</i>
   </div>
-  <div class="home-cta"><a class="btn red jua" href="#start">어떻게 시작해요?</a><a class="btn cream jua" href="#map">마을 둘러보기</a></div>
+  <div class="home-in">
+  <div class="hero-text">
+    <img class="hstk" src="stk/stocking.png" alt="" style="width:80px;left:-6px;top:-74px;rotate:-12deg">
+    <div class="merry jua">MERRY</div>
+    <div class="script">Christmas</div>
+    <h1 class="bigt jua">산타 공장 <span>알바</span></h1>
+    <p class="sub">크리스마스 대목의 북극. 알바하고, 가게 차리고,<br>날짜마다 열리는 축제를 즐기는 12월.</p>
+    <div class="home-cta"><a class="btn yellow jua" href="#start">시작하기</a><a class="btn cream jua" href="#map">마을 둘러보기</a></div>
+  </div>
+  <div class="blob-wrap">
+    <div class="blob"></div>
+    <img class="hstk" src="stk/hat.png" alt="" style="width:25%;left:-3%;top:-4%;rotate:-14deg">
+    <img class="hstk" src="stk/star.png" alt="" style="width:15%;left:47%;top:-3%;animation-delay:-1s">
+    <img class="hstk" src="stk/ornament.png" alt="" style="width:13%;right:4%;top:-7%;animation-delay:-2s">
+    <img class="hstk" src="stk/tree.png" alt="" style="width:27%;right:-5%;bottom:-2%;animation-delay:-.5s">
+    <img class="hstk" src="stk/gift.png" alt="" style="width:23%;left:-6%;bottom:0;animation-delay:-1.5s">
+    <img class="hstk" src="stk/cocoa.png" alt="" style="width:13%;left:30%;bottom:-6%;animation-delay:-2.5s">
+  </div>
+  </div>
 </section>
 
-<section class="view" id="start"><div class="page">
-  <div class="title"><small class="jua">HOW TO START</small><h2 class="jua">두 가지 시작</h2><p>12월 1일 아침, 공장 굴뚝에 첫 연기가 오르면 시즌이 열려요.</p></div>
+<section class="view" id="start"><img class="edge" src="stk/tree.png" alt="" style="right:-28px"><div class="page">
+  <div class="title"><img class="tstk l" src="stk/awning.png" alt=""><img class="tstk r" src="stk/cocoa.png" alt=""><small class="jua">HOW TO START</small><h2 class="jua">두 가지 시작</h2><p>12월 1일 아침, 공장 굴뚝에 첫 연기가 오르면 시즌이 열려요.</p></div>
   <div class="starts">
     <div class="start glass"><div class="top"></div><div class="in">
       <div class="ic">🧤</div><h3 class="jua">알바로 시작</h3><div class="who">공장 숙직실에서 눈뜨는 신참 알바생</div>
@@ -239,8 +256,8 @@
   </div>
 </div></section>
 
-<section class="view" id="map"><div class="page">
-  <div class="title"><small class="jua">NORTH POLE ROAD</small><h2 class="jua">한 줄 눈길</h2><p>마을을 누르면 그곳의 알바 자리와 고용주가 보여요.</p></div>
+<section class="view" id="map"><img class="edge" src="stk/reindeer.png" alt="" style="right:-28px"><div class="page">
+  <div class="title"><img class="tstk l" src="stk/sled.png" alt=""><img class="tstk r" src="stk/reindeer.png" alt=""><small class="jua">NORTH POLE ROAD</small><h2 class="jua">한 줄 눈길</h2><p>마을을 누르면 그곳의 알바 자리와 고용주가 보여요.</p></div>
   <div class="road" id="road"></div>
   <div class="panel glass" id="panel"></div>
   <div class="side">
@@ -248,27 +265,29 @@
   </div>
 </div></section>
 
-<section class="view" id="cal"><div class="page">
-  <div class="title"><small class="jua">ADVENT</small><h2 class="jua">12월 달력</h2><p>시즌은 1일부터 25일까지. 지나면 다음 해 12월 1일로, 키운 건 그대로예요.</p></div>
+<section class="view" id="cal"><img class="edge" src="stk/gift.png" alt="" style="right:-28px"><div class="page">
+  <div class="title"><img class="tstk l" src="stk/gift.png" alt=""><img class="tstk r" src="stk/bow.png" alt=""><small class="jua">ADVENT</small><h2 class="jua">12월 달력</h2><p>시즌은 1일부터 25일까지. 지나면 다음 해 12월 1일로, 키운 건 그대로예요.</p></div>
   <div class="cal-wrap"><div class="cal glass" id="calg"></div><div class="evs" id="evs"></div></div>
 </div></section>
 
-<section class="view" id="grow"><div class="page">
-  <div class="title"><small class="jua">UPGRADE</small><h2 class="jua">성장</h2><p>돈만으로는 안 돼요. 준비물을 챙기러 마을을 돌아다녀야 해요.</p></div>
+<section class="view" id="grow"><img class="edge" src="stk/sled.png" alt="" style="right:-28px"><div class="page">
+  <div class="title"><img class="tstk l" src="stk/tag.png" alt=""><img class="tstk r" src="stk/cookie.png" alt=""><small class="jua">UPGRADE</small><h2 class="jua">성장</h2><p>돈만으로는 안 돼요. 준비물을 챙기러 마을을 돌아다녀야 해요.</p></div>
   <div class="ups" id="ups"></div>
 </div></section>
 
-<section class="view" id="people"><div class="page">
-  <div class="title"><small class="jua">SANTAS</small><h2 class="jua">북극 사람들</h2><p>열두 명 모두 누군가의 고용주예요.</p></div>
+<section class="view" id="people"><img class="edge" src="stk/stocking.png" alt="" style="right:-28px"><div class="page">
+  <div class="title"><img class="tstk l" src="stk/hat.png" alt=""><img class="tstk r" src="stk/stocking.png" alt=""><small class="jua">SANTAS</small><h2 class="jua">북극 사람들</h2><p>열두 명 모두 누군가의 고용주예요.</p></div>
   <div class="people" id="pplg"></div>
 </div></section>
 
 <section class="view" id="tracker"><div class="page">
-  <div class="title"><small class="jua">STATUS</small><h2 class="jua">상태창</h2><p>매 턴 채팅 위에 걸리는 노점 간판이에요.</p></div>
+  <div class="title"><img class="tstk l" src="stk/ornament.png" alt=""><img class="tstk r" src="stk/star.png" alt=""><small class="jua">STATUS</small><h2 class="jua">상태창</h2><p>매 턴 채팅 위에 걸리는 노점 간판이에요.</p></div>
   <div style="max-width:360px;margin:0 auto"><div style='max-width:340px;margin:6px auto;font-size:12px;line-height:1.5'><div style='height:20px;background:repeating-linear-gradient(90deg,#c8342b 0 20px,#f6efe2 0 40px);border-radius:8px 8px 0 0'></div><div style='padding:12px 12px 8px;background:radial-gradient(circle at 10px 0,#c8342b 9.5px,#0000 10px) 0 0/40px 10px repeat-x,radial-gradient(circle at 30px 0,#f6efe2 9.5px,#0000 10px) 0 0/40px 10px repeat-x,#6b3f24;border-radius:0 0 8px 8px;color:#f6efe2'><div style='padding:7px 10px;background:#24382f;border:3px solid #a8744a;border-radius:4px;text-align:center'><div style='font-size:10px;letter-spacing:2px;color:#e7c27a'>✦ 별빛 잡화점 · 1년차 ✦</div><div style='font-size:19px;font-weight:800'>12월 6일 · 낮</div><div>초록모자 마을 · 크리스마스 마켓 광장</div><span style='display:inline-block;margin-top:3px;padding:0 8px;border-radius:9px;background:#c8342b;font-size:11px;font-weight:700'>성탄까지 D-19</span></div><div style='position:relative;margin:8px 0;padding:4px 10px 4px 24px;background:#f6efe2;border-radius:4px 14px 14px 4px;color:#6b3f24;text-align:center'><span style='position:absolute;left:9px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#6b3f24'></span>지갑 <b style='font-size:14px'>482,000</b> 코인</div><div style='display:grid;grid-template-columns:1fr 1fr;gap:4px'><div style='display:flex;align-items:center;justify-content:space-between;padding:3px 8px;background:#8a5634;border-radius:4px'><span>🛷 썰매</span><span style='position:relative;display:block;width:36px;height:10px;background:radial-gradient(circle,#5a3420 3.5px,#0000 4px) 0 0/12px 10px'><span style='position:absolute;left:0;top:0;height:10px;width:0;width:calc(1 * 12px);background:radial-gradient(circle,#ffd77a 3.5px,#0000 4px) 0 0/12px 10px'></span></span></div><div style='display:flex;align-items:center;justify-content:space-between;padding:3px 8px;background:#8a5634;border-radius:4px'><span>🔨 장비</span><span style='position:relative;display:block;width:36px;height:10px;background:radial-gradient(circle,#5a3420 3.5px,#0000 4px) 0 0/12px 10px'><span style='position:absolute;left:0;top:0;height:10px;width:0;width:calc(2 * 12px);background:radial-gradient(circle,#ffd77a 3.5px,#0000 4px) 0 0/12px 10px'></span></span></div><div style='display:flex;align-items:center;justify-content:space-between;padding:3px 8px;background:#8a5634;border-radius:4px'><span>🏪 가게</span><span style='position:relative;display:block;width:36px;height:10px;background:radial-gradient(circle,#5a3420 3.5px,#0000 4px) 0 0/12px 10px'><span style='position:absolute;left:0;top:0;height:10px;width:0;width:calc(2 * 12px);background:radial-gradient(circle,#ffd77a 3.5px,#0000 4px) 0 0/12px 10px'></span></span></div><div style='display:flex;align-items:center;justify-content:space-between;padding:3px 8px;background:#8a5634;border-radius:4px'><span>🏠 집</span><span style='position:relative;display:block;width:36px;height:10px;background:radial-gradient(circle,#5a3420 3.5px,#0000 4px) 0 0/12px 10px'><span style='position:absolute;left:0;top:0;height:10px;width:0;width:calc(1 * 12px);background:radial-gradient(circle,#ffd77a 3.5px,#0000 4px) 0 0/12px 10px'></span></span></div></div><details><summary style='list-style:none;cursor:pointer;margin-top:6px;text-align:center;font-size:11px;color:#e7c27a'>▾ 바구니 열기</summary><div style='margin-top:4px;padding:6px 9px;background:#5a3420;border-radius:4px'><div>🧺 겨우살이 잎×4, 진열대 부품×1</div><div>☺ 곁에 피오나, 엘로웬</div><div>🎁 시크릿 산타 ▸ 니콜라스</div></div></details></div></div><span style='display:none'>XMAS_EV_MARKET</span></div>
   <p class="note glass">팻말의 전구는 업그레이드 단계만큼 켜져요. "바구니 열기"를 누르면 재료 · 곁에 있는 사람 · 시크릿 산타가 나와요.</p>
 </div></section>
+</div>
 </main>
+<div class="pager jua"><button id="prev" aria-label="이전">◀</button><span class="pname" id="pname"></span><div class="pdots" id="pdots"></div><button id="next" aria-label="다음">▶</button></div>
 
 <script>
 const P={아드리안:'adrian',블리첸:'blitzen',엘로웬:'elowen',니콜라스:'nicholas',바르톨로:'baltro',카스퍼:'kasper',오필리아:'ophelia',대셔:'dashe',피오나:'fiona',미라벨:'mirabelle',모르가나:'morgana',핀치:'pinch'};
@@ -282,17 +301,21 @@ function route(){
   views.forEach(x=>x.classList.toggle('on',x.id===v));
   links.forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})});
   document.body.classList.toggle('inner',v!=='home');
-  scrollTo(0,0);
+  const idx=views.findIndex(x=>x.id===v);
+  document.getElementById('track').style.transform=`translateX(-${idx*100}%)`;
+  document.getElementById('prev').disabled=idx===0;document.getElementById('next').disabled=idx===views.length-1;
+  document.getElementById('pname').textContent=links[idx].textContent;
+  [...document.querySelectorAll('#pdots a')].forEach((d,k)=>d.classList.toggle('on',k===idx));
+  views[idx].scrollTop=0;const m=document.querySelector("main");m.scrollLeft=0;requestAnimationFrame(()=>m.scrollLeft=0);
 }
+document.getElementById('pdots').innerHTML=views.map(v=>`<a href="#${v.id}" aria-label="${v.id}"></a>`).join('');
+const go=d=>{const idx=views.findIndex(x=>x.classList.contains('on'));const n=Math.min(views.length-1,Math.max(0,idx+d));if(n!==idx)location.hash='#'+views[n].id};
+document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+let tx=0,ty=0;const mainEl=document.querySelector('main');
+mainEl.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+mainEl.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1)},{passive:true});
 addEventListener('hashchange',route);
-
-/* home portrait */
-const names=Object.keys(P);let pi=0;
-const pt=document.getElementById('portrait'),np=document.getElementById('nameplate');
-names.forEach(n=>{const i=new Image();i.src=img(n)});
-function showP(){pt.style.backgroundImage=`url(${img(names[pi])})`;np.textContent=names[pi];pt.style.opacity=np.style.opacity=1}
-showP();
-setInterval(()=>{pt.style.opacity=np.style.opacity=0;setTimeout(()=>{pi=(pi+1)%names.length;showP()},600)},3200);
 
 /* map */
 const stops=[
