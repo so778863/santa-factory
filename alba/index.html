@@ -80,9 +80,10 @@
   .glass{background:rgba(28,66,46,.88);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 
   .starts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .start{overflow:hidden;text-align:center}
+  .start{overflow:hidden;text-align:center;display:flex;flex-direction:column}
   .start .top{height:14px;background:repeating-linear-gradient(90deg,var(--red) 0 22px,var(--cream) 0 44px)}
-  .start .in{padding:22px 20px 24px}
+  .start .in{padding:22px 20px 24px;flex:1;display:flex;flex-direction:column}
+  .start .chips{margin-top:auto;padding-top:14px}
   .start .ic{font-size:40px;line-height:1}
   .start h3{margin-top:8px;font-size:25px;color:#fff}
   .start .who{margin-top:2px;color:var(--gold);font-size:14px}
@@ -269,12 +270,12 @@
   <div class="starts">
     <div class="start glass"><div class="top"></div><div class="in">
       <div class="ic">🧤</div><h3 class="jua">알바로 시작</h3><div class="who">공장 숙직실에서 눈뜨는 신참 알바생</div>
-      <p>구인 게시판에서 오늘 일할 곳을 골라요. 일터마다 고용주가 달라서, 어디서 일하느냐가 곧 누구와 친해지느냐예요.</p>
+      <p>구인 게시판에서 오늘 일할 곳을 고르면 그 일터로 바로 가요. 주민들의 랜덤 일감도 섞여 있어요. 일터마다 고용주가 달라서, 어디서 일하느냐가 곧 누구와 친해지느냐예요.</p>
       <div class="chips"><span class="chip">지갑<b>100,000</b></span><span class="chip">공구<b>1</b></span><span class="chip">집<b>숙직실</b></span></div>
     </div></div>
     <div class="start glass"><div class="top"></div><div class="in">
       <div class="ic">🏪</div><h3 class="jua">가게로 시작</h3><div class="who">막 노점 허가를 받은 신참 주인</div>
-      <p>가게 이름과 자리를 직접 정해요. 재료도 거래처도 없으니, 산타들을 도와 재료를 모으고 만들어 팔아야 해요.</p>
+      <p>가게 이름과 자리를 정하면 그 마을 노점 앞으로 바로 가요. 진열대는 비어 있으니, 재료를 구해 직접 만들거나 사 와서 채워요.</p>
       <div class="chips"><span class="chip">지갑<b>300,000</b></span><span class="chip">공구<b>1</b></span><span class="chip">가게<b>노점</b></span></div>
     </div></div>
   </div>
@@ -299,7 +300,7 @@
 </div></section>
 
 <section class="view" id="cal"><img class="edge" src="stk/gift.png" alt="" style="right:-28px"><div class="page">
-  <div class="title"><img class="tstk l" src="stk/gift.png" alt=""><img class="tstk r" src="stk/bow.png" alt=""><small class="jua">ADVENT</small><h2 class="jua">12월 달력</h2><p>시즌은 1일부터 25일까지. 지나면 다음 해 12월 1일로, 키운 건 그대로예요.</p></div>
+  <div class="title"><img class="tstk l" src="stk/gift.png" alt=""><img class="tstk r" src="stk/bow.png" alt=""><small class="jua">ADVENT</small><h2 class="jua">12월 달력</h2><p>시즌은 1일부터 25일까지. 다음 날은 새 시즌 12월 1일로 돌아가요. 오류가 아니에요! 년차만 늘고 키운 건 그대로예요.</p></div>
   <div class="cal-wrap"><div class="cal glass" id="calg"></div><div class="evs" id="evs"></div></div>
 </div></section>
 
@@ -392,13 +393,13 @@ const people=[
  {n:'엘로웬',full:'엘로웬 실바',r:'초록모자 마을 대표 · 대장간 장인',t:['엘프','20대 후반 외견','180cm · 마른 체구'],j:'대장간 잔심부름',i:'북극 최고의 공구 장인. 모든 걸 거래로 보는 능글맞은 엘프라, 값을 깎아 달라고 하면 돈 대신 다른 대가를 슬쩍 제안해요. 업그레이드용 공구는 전부 그의 손을 거쳐요.',q:'소문이란 건 풀무질 바람보다 빠르게 도는 법이라서요.'},
  {n:'니콜라스',full:'니콜라스 블랙우드',r:'트리 마을 촌장 · 은퇴한 전설의 배송 산타',t:['산타','30대 후반 외견','190cm · 넓은 어깨'],j:'장작 패기 · 눈 치우기',i:'수백 번 배송을 나간 전설의 산타이자 아드리안의 옛 선배. 말을 아끼고 화내는 법이 없어요. 비행 썰매를 몰려면 그의 조종 교습을 거쳐야 해요.',q:'다들 서두르지 말고 따뜻한 차 한 잔씩 챙겨 마시게.'},
  {n:'바르톨로',full:'바르톨로',r:'선물 공장 현장 반장',t:['산타','40대 중반 외견','193cm · 건장한 체격'],j:'공장 포장 · 과자 굽기',i:'공장 알바를 관리하는 서글서글한 호남형 반장. 일당은 그날 저녁에 바로 쳐 주고, 가게를 넓힐 때 필요한 진열대와 간판 부품도 그에게서 받아요.',q:'작업 끝나면 전표 챙겨 와라, 일당은 바로 쳐줄 테니까!'},
- {n:'카스퍼',full:'카스퍼 노르드',r:'선물 공장 냉동 창고 담당',t:['산타','나이 모름','185cm · 마르고 구부정한 체구'],j:'냉동 창고 얼음 깎기',i:'무표정한 은발의 산타. 추위를 전혀 타지 않고, 창고를 채운 얼음 장식은 전부 혼자 깎았어요. 만사 귀찮아하지만 속은 다정해요.',q:'춥다고 징징대도 불 같은 건 못 피우거든. 보관함 녹으니까.'},
+ {n:'카스퍼',full:'카스퍼 노르드',r:'선물 공장 냉동 창고 담당',t:['산타','나이 모름','185cm · 마르고 구부정한 체구'],j:'냉동 창고 얼음 깎기',i:'무표정한 은발의 산타. 추위를 전혀 타지 않고, 창고를 채운 얼음 장식은 전부 혼자 깎았어요. 만사 귀찮아하지만 속은 다정해요.',q:'체리 얼려 둔 거 남았는데, 필요하면 나중에 창고 들르든지 말든지 해. 귀찮게 아침부터 오진 말고.'},
  {n:'오필리아',full:'오필리아 퀼',r:'붉은모자 마법 도서관 사서',t:['산타','20대 중반 외견','158cm · 가녀린 체구'],j:'도서관 정리',i:'수줍고 조심스러운 사서. 금서칸 열쇠를 가진 유일한 사람이에요. 그런데 그 칸 이야기만 나오면 유난히 얼굴이 빨개진다는데…',q:'그, 그 칸은 정리 안 하셔도 돼요…! 진짜로요.'},
  {n:'대셔',full:'대셔',r:'순록 마을 썰매 정비공',t:['순록 수인','20대 초반 외견','168cm · 마른 몸'],j:'썰매 정비 보조',i:'기름때 묻은 말괄량이 정비공. 마른 몸과 달리 힘이 장사예요. 꿈은 내 썰매 갖기. 썰매 개조를 싸게 해 주는 대신 경주 연습 상대가 되어 달래요.',q:'이봐, 거기 문 앞에만 서 있으면 기름 튀어!'},
  {n:'피오나',full:'피오나 리프',r:'초록모자 재료 시장 상인',t:['엘프','20대 중반 외견','172cm'],j:'재료 시장 노점',i:'시장 소문은 모르는 게 없는 셈 빠른 정보통. 가게를 차린 사람에겐 재료 도매가를 흥정해 주기도 해요. 물론 공짜는 아니고요.',q:'내 손을 거치면 안 풀리는 거래가 없거든.'},
  {n:'미라벨',full:'미라벨 로즈',r:'미슬토 부티크 점장',t:['산타','30대 초반 외견','165cm'],j:'부티크 카운터',i:'포털 너머 인간계 부티크를 지키는 파견 10년 차, 위장의 달인. 물건에 대해 물으면 학술 발표하듯 진지하게 설명해 줘요. 매출 관리는 누구보다 꼼꼼해요.',q:'이 제품은요, 구조부터 차근차근 설명드릴게요.'},
  {n:'모르가나',full:'모르가나 소른',r:'트리 마을 경비대장',t:['산타','30대 외견','175cm · 늘씬한 체구'],j:'트리 전구 달기',i:'니콜라스의 옛 배송 동료. 함께 은퇴해 거대한 트리의 전구와 꼭대기 별을 관리해요. 트리 규칙을 어기면 그 자리에서 지적이 날아와요.',q:'잡화점 통로 적치물 위반 경고는 금일부로 철회하겠습니다. 유지하십시오.'},
- {n:'핀치',full:'핀치',r:'트리 마을 잡화상',t:['엘프','20대 외견','170cm · 마른 체구'],j:'잡화점 짐 정리',i:'겨우살이, 잡동사니, 중고 매물을 파는 약삭빠르고 겁 많은 잡화상. 싼 썰매나 빈 가게 정보를 귀띔해 주고 수수료를 챙겨요. 돈이 되면 누구 편이든 서요.',q:'이 가격에 드리면 저 굶어요, 진짜로요. 이번 달 월세도 못 냈다니까요.'},
+ {n:'핀치',full:'핀치',r:'트리 마을 잡화상',t:['엘프','20대 외견','170cm · 마른 체구'],j:'잡화점 짐 정리',i:'겨우살이, 잡동사니, 중고 매물을 파는 약삭빠르고 겁 많은 잡화상. 싼 썰매나 빈 가게 정보를 귀띔해 주고 수수료를 챙겨요. 돈이 되면 누구 편이든 서요.',q:'저도 먹고살아야 하니까 마진 조금만 남기는 거라니까요!'},
  {n:'오스카',full:'오스카',r:'서리 동굴 광부',t:['북극곰 수인','나이 모름','198cm · 거구'],j:'채집 의뢰',i:'동굴 광맥은 전부 제 것이라 우기는 입 험한 광부. 툭하면 욕부터 튀어나오지만, 돈만 내면 숨은 광맥 위치를 알려 줘요. 광석을 대 주는 엘로웬과는 값 때문에 만날 때마다 싸워요.',q:'빙판에 자빠져서 대가리 깨지기 전에 적당히 입구 쪽에서 얼음 조각이나 주워 가라고.'}
 ];
 document.getElementById('pplg').innerHTML=people.map((p,k)=>`<div class="pp glass" data-k="${k}" role="button" tabindex="0"><div class="pic" style="background-image:url(${img(p.n)})"></div><h4 class="jua">${p.n}</h4><div class="role">${p.r}</div><span class="jb">알바 · ${p.j}</span><q>${p.q}</q><span class="more">눌러서 자세히 ›</span></div>`).join('');
